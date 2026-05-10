@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charitha Tallapaneni | Senior IAM Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00ff88;
+    --green-dim: #00cc6a;
+    --green-dark: #004d29;
+    --green-glow: rgba(0,255,136,0.15);
+    --bg: #050a07;
+    --bg-card: #0a120d;
+    --bg-card2: #0d1810;
+    --border: rgba(0,255,136,0.2);
+    --border-bright: rgba(0,255,136,0.5);
+    --text: #c8f5e0;
+    --text-muted: #6b9a7e;
+    --text-dim: #3d6650;
+    --accent: #00e5ff;
+    --accent-dim: rgba(0,229,255,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,136,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* SCANLINE OVERLAY */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(5,10,7,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 0.15em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--green); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--green);
+    border: 1px solid var(--border);
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.12em;
+    width: fit-content;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink { 0%,100% { opacity:1 } 50% { opacity:0 } }
+
+  .hero h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 span { color: var(--green); }
+
+  .hero-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--green-dim);
+    letter-spacing: 0.25em;
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--green);
+    color: #050a07;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.85rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: #fff;
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--green);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.85rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    border: 1px solid var(--border-bright);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-outline:hover {
+    background: var(--green-glow);
+    border-color: var(--green);
+  }
+
+  /* HERO STATS */
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item { text-align: left; }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--green);
+  }
+
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-top: 0.25rem;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 3rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green);
+    letter-spacing: 0.2em;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .about-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--green);
+  }
+
+  .about-card h3 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--green);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+
+  .about-card p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    border-radius: 4px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--green);
+    transform: translateY(-3px);
+  }
+
+  .skill-icon {
+    width: 40px; height: 40px;
+    background: var(--green-glow);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: var(--green);
+  }
+
+  .skill-card h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--green-dim);
+    background: rgba(0,255,136,0.06);
+    border: 1px solid rgba(0,255,136,0.15);
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  /* EXPERIENCE */
+  .exp-timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--green), transparent);
+  }
+
+  .exp-item {
+    position: relative;
+    padding: 0 0 3rem 2rem;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.4rem;
+    width: 8px; height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--green);
+  }
+
+  .exp-dot-line {
+    position: absolute;
+    left: -1.96rem;
+    top: 0.7rem;
+    width: 2rem;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .exp-meta {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-company {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-role {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: bold;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle at top right, rgba(0,255,136,0.08), transparent);
+  }
+
+  .project-card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+  }
+
+  .project-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+  }
+
+  .project-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.4;
+  }
+
+  .project-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .project-link {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.85rem;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+    transition: all 0.2s;
+  }
+
+  .project-link:hover {
+    background: var(--green-glow);
+    border-color: var(--green);
+  }
+
+  /* CERTIFICATIONS */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+
+  .cert-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .cert-card:hover { border-color: var(--green); }
+
+  .cert-icon {
+    width: 36px; height: 36px;
+    background: var(--green-glow);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    color: var(--green);
+  }
+
+  .cert-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+    line-height: 1.4;
+  }
+
+  .cert-issuer {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--green-dim);
+    letter-spacing: 0.08em;
+  }
+
+  /* CONTACT */
+  .contact-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3rem;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .contact-box h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .contact-box p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    color: var(--green);
+    border-color: var(--green);
+    background: var(--green-glow);
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* DIVIDER */
+  .divider {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* TERMINAL CURSOR */
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--green);
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 1s steps(1) infinite;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">CT_IAM</a>
+  <ul class="nav-links">
+    <li><a href="#about">./about</a></li>
+    <li><a href="#skills">./skills</a></li>
+    <li><a href="#experience">./experience</a></li>
+    <li><a href="#projects">./projects</a></li>
+    <li><a href="#contact">./contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">AVAILABLE FOR OPPORTUNITIES</div>
+  <h1>CHARITHA<br><span>TALLAPANENI</span></h1>
+  <div class="hero-title">// SENIOR IAM ENGINEER<span class="cursor"></span></div>
+  <p class="hero-desc">
+    Senior Identity & Access Management Engineer with 8+ years securing enterprise environments. 
+    Specializing in SailPoint, Okta, Microsoft Entra ID, and CyberArk — building zero-trust identity 
+    architectures that protect organizations at scale.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">VIEW PROJECTS →</a>
+    <a href="#contact" class="btn-outline">GET IN TOUCH</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">YEARS EXPERIENCE</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">ENTERPRISE CLIENTS</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">CERTIFICATIONS</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-label">IAM PLATFORMS</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-label">01 // ABOUT</span>
+    <div class="section-line"></div>
+    <span class="section-title">Who I Am</span>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>PROFILE</h3>
+      <p>Senior IAM Engineer with deep expertise across the full identity lifecycle — from provisioning and governance to privileged access and federation. I've implemented enterprise IAM solutions for clients in financial services, healthcare, and retail, aligning every solution to SOX, HIPAA, and GDPR requirements.</p>
+    </div>
+    <div class="about-card">
+      <h3>APPROACH</h3>
+      <p>I believe identity is the new perimeter. My work focuses on zero-trust principles, least-privilege access, and automation-first thinking. I bridge the gap between security requirements and operational efficiency — making identity invisible to users while airtight for auditors.</p>
+    </div>
+    <div class="about-card">
+      <h3>FOCUS AREAS</h3>
+      <p>Identity Governance & Administration (IGA) · Privileged Access Management (PAM) · Cloud Identity (Azure/AWS/GCP) · Access Certifications · Joiner-Mover-Leaver Automation · Federation (SAML, OIDC, OAuth 2.0) · Role Engineering & RBAC</p>
+    </div>
+    <div class="about-card">
+      <h3>CURRENTLY</h3>
+      <p>Building an open-source IAM project portfolio on GitHub, documenting real-world automation scripts, architecture patterns, and governance frameworks — making IAM knowledge accessible to the broader security community.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-label">02 // SKILLS</span>
+    <div class="section-line"></div>
+    <span class="section-title">Tech Stack</span>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <h3>IGA PLATFORMS</h3>
+      <div class="skill-tags">
+        <span class="tag">SailPoint IdentityNow</span>
+        <span class="tag">SailPoint IIQ</span>
+        <span class="tag">Okta</span>
+        <span class="tag">PingFederate</span>
+        <span class="tag">ForgeRock</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔐</div>
+      <h3>PAM</h3>
+      <div class="skill-tags">
+        <span class="tag">CyberArk</span>
+        <span class="tag">Delinea Secret Server</span>
+        <span class="tag">Privilege Manager</span>
+        <span class="tag">PVWA</span>
+        <span class="tag">PSM</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <h3>CLOUD IDENTITY</h3>
+      <div class="skill-tags">
+        <span class="tag">Microsoft Entra ID</span>
+        <span class="tag">Azure PIM</span>
+        <span class="tag">AWS IAM</span>
+        <span class="tag">GCP Cloud Identity</span>
+        <span class="tag">Azure AD B2B/B2C</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🖥️</div>
+      <h3>ACTIVE DIRECTORY</h3>
+      <div class="skill-tags">
+        <span class="tag">AD DS Architecture</span>
+        <span class="tag">Group Policy</span>
+        <span class="tag">AdminSDHolder</span>
+        <span class="tag">PKI / AD CS</span>
+        <span class="tag">FIDO2 / Passwordless</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔄</div>
+      <h3>PROTOCOLS</h3>
+      <div class="skill-tags">
+        <span class="tag">SAML 2.0</span>
+        <span class="tag">OAuth 2.0</span>
+        <span class="tag">OIDC</span>
+        <span class="tag">SCIM</span>
+        <span class="tag">LDAP</span>
+        <span class="tag">WS-Federation</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <h3>AUTOMATION</h3>
+      <div class="skill-tags">
+        <span class="tag">PowerShell</span>
+        <span class="tag">Python</span>
+        <span class="tag">BeanShell/Java</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">CI/CD</span>
+        <span class="tag">Git</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📋</div>
+      <h3>COMPLIANCE</h3>
+      <div class="skill-tags">
+        <span class="tag">SOX</span>
+        <span class="tag">HIPAA</span>
+        <span class="tag">GDPR</span>
+        <span class="tag">PCI-DSS</span>
+        <span class="tag">CCPA</span>
+        <span class="tag">Access Certifications</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🏗️</div>
+      <h3>ACCESS MODELS</h3>
+      <div class="skill-tags">
+        <span class="tag">RBAC</span>
+        <span class="tag">ABAC</span>
+        <span class="tag">PBAC</span>
+        <span class="tag">Role Mining</span>
+        <span class="tag">JML Lifecycle</span>
+        <span class="tag">SoD Policies</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-label">03 // EXPERIENCE</span>
+    <div class="section-line"></div>
+    <span class="section-title">Work History</span>
+  </div>
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div class="exp-meta">JAN 2023 – DEC 2025 · REMOTE</div>
+      <div class="exp-company">TECH MAHINDRA</div>
+      <div class="exp-role">IAM Engineer (Senior)</div>
+      <ul class="exp-bullets">
+        <li>Architected Active Directory Domain Services including privileged group structures, AdminSDHolder monitoring, and GPO delegation models across multi-domain environments</li>
+        <li>Automated Group Policy Objects using PowerShell and Java tooling, reducing manual policy deployment time by over 60%</li>
+        <li>Implemented SailPoint IdentityNow IGA platform covering provisioning, access certifications, role management, and governance workflows</li>
+        <li>Deployed Delinea Secret Server and CyberArk PAM solutions, enforcing least-privilege access for high-risk administrative accounts</li>
+        <li>Built CI/CD pipelines for IAM configuration deployments using Jenkins and Git, reducing release cycles significantly</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">JUL 2021 – DEC 2022 · INDIA</div>
+      <div class="exp-company">SECURE MINDS SYSTEM</div>
+      <div class="exp-role">SailPoint IAM Engineer</div>
+      <ul class="exp-bullets">
+        <li>Deployed and configured SailPoint IdentityIQ and IdentityNow across multiple enterprise client environments</li>
+        <li>Built Okta platform integrations for SSO, MFA, and automated provisioning with Active Directory group sync</li>
+        <li>Implemented SAML 2.0, OAuth 2.0, and OIDC federation for enterprise applications integrated with Okta and Azure AD</li>
+        <li>Developed RESTful web services to connect access control systems with SailPoint, enabling seamless data exchange</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">AUG 2016 – NOV 2020 · INDIA</div>
+      <div class="exp-company">TECH MAHINDRA</div>
+      <div class="exp-role">Senior Software Engineer – Identity Management</div>
+      <ul class="exp-bullets">
+        <li>Delivered enterprise-scale IAM implementations for global clients in financial services, healthcare, and retail verticals</li>
+        <li>Configured SailPoint IIQ roles, policies, certifications, entitlements, and governance groups ensuring regulatory compliance</li>
+        <li>Monitored real-time user access using Azure security tools, preventing unauthorized access and maintaining compliance</li>
+        <li>Participated in cloud migration of SailPoint to AWS, automating compliance processes and meeting audit requirements</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-label">04 // PROJECTS</span>
+    <div class="section-line"></div>
+    <span class="section-title">Portfolio Projects</span>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">PROJECT_001</div>
+      <div class="project-title">JML AUTOMATION ENGINE</div>
+      <div class="project-desc">End-to-end Joiner-Mover-Leaver workflow automation using PowerShell and Active Directory. Processes HR CSV feeds, provisions/deprovisions accounts, sends notifications, and logs all actions for audit trails.</div>
+      <div class="project-stack">
+        <span class="tag">PowerShell</span>
+        <span class="tag">Active Directory</span>
+        <span class="tag">CSV/REST</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com" class="project-link">[ GITHUB ]</a>
+        <a href="#" class="project-link">[ README ]</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT_002</div>
+      <div class="project-title">ACCESS CERTIFICATION DASHBOARD</div>
+      <div class="project-desc">Python-based governance tool that reads user-entitlement data, detects outliers, and generates HTML access review reports — simulating a SailPoint-style certification campaign with risk scoring.</div>
+      <div class="project-stack">
+        <span class="tag">Python</span>
+        <span class="tag">HTML Report</span>
+        <span class="tag">Risk Scoring</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com" class="project-link">[ GITHUB ]</a>
+        <a href="#" class="project-link">[ DEMO ]</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT_003</div>
+      <div class="project-title">OKTA SCIM PROVISIONING SIMULATOR</div>
+      <div class="project-desc">Lightweight Python Flask app implementing SCIM 2.0 endpoints, simulating how Okta provisions users to downstream apps. Includes create, update, deactivate, and group membership sync endpoints.</div>
+      <div class="project-stack">
+        <span class="tag">Python</span>
+        <span class="tag">Flask</span>
+        <span class="tag">SCIM 2.0</span>
+        <span class="tag">Okta</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com" class="project-link">[ GITHUB ]</a>
+        <a href="#" class="project-link">[ DOCS ]</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT_004</div>
+      <div class="project-title">AZURE AD CONDITIONAL ACCESS ANALYZER</div>
+      <div class="project-desc">PowerShell tool that queries Microsoft Graph API to audit Conditional Access policies, detect coverage gaps, and export a risk heatmap report — helping organizations close identity security blind spots.</div>
+      <div class="project-stack">
+        <span class="tag">PowerShell</span>
+        <span class="tag">MS Graph API</span>
+        <span class="tag">Entra ID</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com" class="project-link">[ GITHUB ]</a>
+        <a href="#" class="project-link">[ README ]</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT_005</div>
+      <div class="project-title">SAILPOINT REST API TOOLKIT</div>
+      <div class="project-desc">Reusable Python library wrapping SailPoint IdentityNow REST APIs — covering identity search, entitlement queries, provisioning requests, and certification status. Designed for automation pipelines.</div>
+      <div class="project-stack">
+        <span class="tag">Python</span>
+        <span class="tag">REST API</span>
+        <span class="tag">SailPoint</span>
+        <span class="tag">OAuth 2.0</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com" class="project-link">[ GITHUB ]</a>
+        <a href="#" class="project-link">[ PYPI ]</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT_006</div>
+      <div class="project-title">RBAC ROLE MINING TOOL</div>
+      <div class="project-desc">Data-driven role engineering tool that analyzes user-entitlement matrices, identifies natural role clusters using similarity scoring, and recommends RBAC role structures — reducing access sprawl.</div>
+      <div class="project-stack">
+        <span class="tag">Python</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">RBAC</span>
+        <span class="tag">Data Analysis</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com" class="project-link">[ GITHUB ]</a>
+        <a href="#" class="project-link">[ DEMO ]</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header">
+    <span class="section-label">05 // CERTS</span>
+    <div class="section-line"></div>
+    <span class="section-title">Certifications</span>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🏆</div>
+      <div>
+        <div class="cert-name">SailPoint Certified Identity Security Engineer</div>
+        <div class="cert-issuer">SAILPOINT TECHNOLOGIES</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🔷</div>
+      <div>
+        <div class="cert-name">Microsoft Certified: Identity & Access Administrator</div>
+        <div class="cert-issuer">MICROSOFT</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🔑</div>
+      <div>
+        <div class="cert-name">Okta Certified Professional</div>
+        <div class="cert-issuer">OKTA</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🛡️</div>
+      <div>
+        <div class="cert-name">CyberArk Trustee — PAM Fundamentals</div>
+        <div class="cert-issuer">CYBERARK</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-label">06 // CONTACT</span>
+    <div class="section-line"></div>
+    <span class="section-title">Let's Connect</span>
+  </div>
+  <div class="contact-box">
+    <h2>OPEN TO OPPORTUNITIES</h2>
+    <p>Looking for Senior IAM Engineer or IAM Architect roles where I can bring deep identity expertise to complex enterprise environments. Let's talk.</p>
+    <div class="contact-links">
+      <a href="mailto:charithaat13@gmail.com" class="contact-link">✉ EMAIL</a>
+      <a href="https://linkedin.com/in/charitha-tallapaneni" class="contact-link" target="_blank">⬡ LINKEDIN</a>
+      <a href="https://github.com" class="contact-link" target="_blank">⌥ GITHUB</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &lt;/ CHARITHA TALLAPANENI · SENIOR IAM ENGINEER · 2025 &gt;
+</footer>
+
+</body>
+</html>
